@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAT ART – Home</title>
+<script>
+  (function(){ try { var t = localStorage.getItem('katart_theme'); document.documentElement.setAttribute('data-theme', t==='light'?'light':'dark'); } catch(e){} })();
+</script>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-mode="home">
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <a class="logo" href="../home/"><img class="brand-icon" src="../assets/banner.webp" data-light="../assets/banner.webp" data-dark="../assets/dark.png" alt="KATS cat logo"> KAT ART</a>
+      <span class="tag">Art &amp; Animation Studio</span>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="../home/">Home</a>
+      <a href="../art/">Art</a>
+      <a href="../animation/">Animation</a>
+      <a href="../about/">About</a>
+      <a class="external" href="https://adamprojects26.github.io/KATS/" target="_blank" rel="noopener">Official KATS! Website ↗</a>
+    </nav>
+    <div class="nav-right">
+      <button class="small theme-toggle" id="themeToggle" title="Toggle light/dark mode">Light</button>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <div class="home-wrap">
+      <section class="hero">
+        <img class="hero-cat" src="../assets/banner.webp" data-light="../assets/banner.webp" data-dark="../assets/dark.png" alt="KATS cat logo">
+        <h1><span class="accent">KAT</span> ART</h1>
+        <p>A lightweight, browser-based studio for illustrations and frame-by-frame animations. Choose a mode and start creating.</p>
+      </section>
+
+      <section class="panel-card">
+        <div class="mode-cards">
+          <a class="mode-card" href="../art/" data-go="art">
+            <div class="mode-icon art">✎</div>
+            <h3>Art Studio</h3>
+          </a>
+          <a class="mode-card" href="../animation/" data-go="animation">
+            <div class="mode-icon anim">▶</div>
+            <h3>Animation Studio</h3>
+          </a>
+        </div>
+      </section>
+
+      <div class="footer-credit">
+        <img src="../assets/adamdev.webp" alt="adamdev avatar">
+        <span>Made by <strong>adamdev</strong></span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAT ART – Art Studio</title>
+<script>
+  (function(){ try { var t = localStorage.getItem('katart_theme'); document.documentElement.setAttribute('data-theme', t==='light'?'light':'dark'); } catch(e){} })();
+</script>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-mode="art">
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <a class="logo" href="../home/"><img class="brand-icon" src="../assets/banner.webp" data-light="../assets/banner.webp" data-dark="../assets/dark.png" alt="KATS cat logo"> KAT ART</a>
+      <span class="tag">Art Studio</span>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../home/">Home</a>
+      <a class="active" href="../art/">Art</a>
+      <a href="../animation/">Animation</a>
+      <a href="../about/">About</a>
+      <a class="external" href="https://adamprojects26.github.io/KATS/" target="_blank" rel="noopener">Official KATS! Website ↗</a>
+    </nav>
+    <div class="nav-right">
+      <button class="small theme-toggle" id="themeToggle" title="Toggle light/dark mode">Light</button>
+      <div class="size-pill" title="Canvas size">
+        <span>Size</span>
+        <input type="number" id="sizeW" value="512" min="32" max="4096">
+        <span>×</span>
+        <input type="number" id="sizeH" value="512" min="32" max="4096">
+        <button class="small" id="applySizeBtn">Apply</button>
+        <button class="small" id="presetsBtn" aria-haspopup="true" aria-expanded="false">Presets ▾</button>
+        <div class="presets-popout" id="presetsPopout" hidden>
+          <div class="popout-title">Presets</div>
+          <button data-preset-size="512x512">512 × 512</button>
+          <button data-preset-size="1024x1024">1024 × 1024</button>
+          <button data-preset-size="1920x1080">1920 × 1080</button>
+          <button data-preset-size="1080x1920">1080 × 1920</button>
+          <button data-preset-size="1280x720">1280 × 720</button>
+          <button class="popout-cancel" id="presetsCancel">Cancel</button>
+        </div>
+      </div>
+      <div class="export-wrap">
+        <button class="small primary" id="exportBtn" aria-haspopup="true" aria-expanded="false">Export ▾</button>
+        <div class="presets-popout export-popout" id="exportPopout" hidden>
+          <div class="popout-title">Export Art</div>
+          <button id="exportOptPNG">PNG Image</button>
+          <button id="exportOptJPG">JPEG Image</button>
+          <button id="exportOptWEBP">WEBP Image</button>
+          <div class="popout-title" style="margin-top:4px;">Project</div>
+          <button id="saveKatBtn">Save .kat</button>
+          <button id="importKatBtn">Import .kat</button>
+          <button class="popout-cancel" id="exportCancel">Cancel</button>
+        </div>
+      </div>
+      <input type="file" id="importKatFile" accept=".kat,application/json" hidden>
+      <button class="help-btn" id="shortcutsBtn" title="Keyboard shortcuts">?</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="toolbar">
+      <div class="tool-section">
+        <label class="section-label">Tools</label>
+        <div class="tool-grid">
+          <button data-tool="brush" class="active">Brush (B)</button>
+          <button data-tool="eraser">Eraser (E)</button>
+          <button data-tool="fill">Fill (G)</button>
+          <button data-tool="eyedropper">Pick (I)</button>
+          <button data-tool="line">Line (L)</button>
+          <button data-tool="rect">Rect (R)</button>
+          <button data-tool="circle">Circle (C)</button>
+          <button data-tool="text">Text (T)</button>
+          <button data-tool="select">Select (S)</button>
+          <button data-tool="pan">Pan (V)</button>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <label class="section-label"><span>Brush Size</span> <span class="val" id="brushSizeVal">10 px</span></label>
+        <input type="range" id="brushSize" min="1" max="100" value="10">
+      </div>
+
+      <div class="tool-section">
+        <label class="section-label"><span>Opacity</span> <span class="val" id="brushOpacityVal">100%</span></label>
+        <input type="range" id="brushOpacity" min="1" max="100" value="100">
+      </div>
+
+      <div class="tool-section" id="textSettings" hidden>
+        <label class="section-label">Text</label>
+        <label class="section-label" style="margin-bottom:4px;text-transform:none;letter-spacing:0;font-weight:600;">Font</label>
+        <select id="textFont">
+          <option value="handwriting">Handwriting</option>
+          <option value="sans">Sans-serif</option>
+          <option value="serif">Serif</option>
+          <option value="mono">Monospace</option>
+        </select>
+        <label class="section-label" style="margin:8px 0 4px;"><span>Text Size</span> <span class="val" id="textSizeVal">36 px</span></label>
+        <input type="range" id="textSize" min="12" max="160" value="36">
+      </div>
+
+      <div class="tool-section">
+        <label class="section-label">Color</label>
+        <input type="color" id="colorPicker" value="#ff6b6b">
+        <div class="swatches">
+          <div class="swatch" data-color="#000000" style="background:#000000"></div>
+          <div class="swatch" data-color="#ffffff" style="background:#ffffff"></div>
+          <div class="swatch" data-color="#ff6b6b" style="background:#ff6b6b"></div>
+          <div class="swatch" data-color="#ff9f43" style="background:#ff9f43"></div>
+          <div class="swatch" data-color="#feca57" style="background:#feca57"></div>
+          <div class="swatch" data-color="#1dd1a1" style="background:#1dd1a1"></div>
+          <div class="swatch" data-color="#54a0ff" style="background:#54a0ff"></div>
+          <div class="swatch" data-color="#5f27cd" style="background:#5f27cd"></div>
+          <div class="swatch" data-color="#ff9ff3" style="background:#ff9ff3"></div>
+          <div class="swatch" data-color="#8395a7" style="background:#8395a7"></div>
+          <div class="swatch" data-color="#c8d6e5" style="background:#c8d6e5"></div>
+          <div class="swatch" data-color="#222f3e" style="background:#222f3e"></div>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <label class="section-label">History</label>
+        <div class="tool-row">
+          <button id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>
+          <button id="redoBtn" title="Redo (Ctrl+Y)">Redo</button>
+        </div>
+        <div class="tool-row" style="margin-top:6px;">
+          <button id="clearBtn" class="danger" title="Clear active layer">Clear Layer</button>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <label class="section-label">Zoom / View</label>
+        <div class="tool-row">
+          <button id="zoomOutBtn">−</button>
+          <button id="zoomResetBtn">100%</button>
+          <button id="zoomInBtn">+</button>
+        </div>
+        <p style="color:#8e8e9a;font-size:0.72rem;margin-top:8px;line-height:1.4;">Tip: hold <kbd>Space</kbd> to pan. Ctrl + wheel to zoom.</p>
+      </div>
+
+    </aside>
+
+    <main class="canvas-area">
+      <div class="canvas-viewport" id="canvasViewport">
+        <div class="canvas-stage" id="canvasStage" style="width:512px;height:512px;">
+          <canvas id="onionCanvas" width="512" height="512" style="display:none;"></canvas>
+          <canvas id="overlayCanvas" width="512" height="512"></canvas>
+          <div class="selection-bar" id="selectionBar" hidden>
+            <button id="selCopyBtn" title="Copy (Ctrl+C)">Copy</button>
+            <button id="selPasteBtn" title="Paste (Ctrl+V)" disabled>Paste</button>
+            <button id="selExitBtn" title="Exit selection (Esc)">Exit</button>
+          </div>
+        </div>
+      </div>
+      <div class="text-bar" id="textBar" hidden>
+        <input id="textInput" type="text" placeholder="Type text…" autocomplete="off" spellcheck="false">
+        <button id="textDoneBtn" class="primary">Done</button>
+        <button id="textCancelBtn" title="Cancel text">✕</button>
+      </div>
+      <div class="canvas-meta" id="canvasMeta">512 × 512 px • 100%</div>
+      <div class="quick-actions">
+        <button id="quickUndoBtn" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="quickRedoBtn" title="Redo (Ctrl+Y)">Redo</button>
+      </div>
+    </main>
+
+    <aside class="layers-panel">
+      <div class="panel-header">
+        <h3>Layers</h3>
+        <div class="layer-actions">
+          <button id="addLayerBtn" title="Add layer">+</button>
+          <button id="dupLayerBtn" title="Duplicate layer">⧉</button>
+          <button id="deleteLayerBtn" title="Delete layer">🗑</button>
+          <button id="moveLayerUpBtn" title="Move up">↑</button>
+          <button id="moveLayerDownBtn" title="Move down">↓</button>
+        </div>
+      </div>
+      <div class="layer-opacity-row">
+        <label><span>Layer Opacity</span> <span class="val" id="layerOpacityVal">100%</span></label>
+        <input type="range" id="layerOpacity" min="0" max="100" value="100">
+      </div>
+      <div class="layers-list" id="layersList"></div>
+      <div style="padding:10px 12px;border-top:1px solid #2f2f3a;color:#8f8f9a;font-size:0.72rem;line-height:1.45;">
+        Double-click a layer name to rename. Drawing affects the active layer only.
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal" id="shortcutsModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Keyboard Shortcuts</h3>
+      <button id="closeShortcuts" class="small">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="kbd-list">
+        <div class="kbd-row"><span>Brush</span><kbd>B</kbd></div>
+        <div class="kbd-row"><span>Eraser</span><kbd>E</kbd></div>
+        <div class="kbd-row"><span>Bucket Fill</span><kbd>G</kbd></div>
+        <div class="kbd-row"><span>Eyedropper</span><kbd>I</kbd></div>
+        <div class="kbd-row"><span>Line / Rect / Circle</span><kbd>L</kbd> <kbd>R</kbd> <kbd>C</kbd></div>
+        <div class="kbd-row"><span>Text</span><kbd>T</kbd></div>
+        <div class="kbd-row"><span>Select / Copy / Paste</span><kbd>S</kbd> <kbd>Ctrl</kbd> + <kbd>C</kbd> <kbd>Ctrl</kbd> + <kbd>V</kbd></div>
+        <div class="kbd-row"><span>Resize / Move / Exit</span><span>Corners / drag / Esc</span></div>
+        <div class="kbd-row"><span>Pan tool</span><kbd>V</kbd></div>
+        <div class="kbd-row"><span>Hold to pan</span><kbd>Space</kbd></div>
+        <div class="kbd-row"><span>Brush size</span><kbd>[</kbd> <kbd>]</kbd></div>
+        <div class="kbd-row"><span>Undo</span><kbd>Ctrl</kbd> + <kbd>Z</kbd></div>
+        <div class="kbd-row"><span>Redo</span><kbd>Ctrl</kbd> + <kbd>Y</kbd></div>
+        <div class="kbd-row"><span>Zoom</span><kbd>Ctrl</kbd> + Wheel</div>
+        <div class="kbd-row"><span>Pinch zoom / pan</span><span>Two fingers</span></div>
+        <div class="kbd-row"><span>Undo (touch)</span><span>Two-finger tap</span></div>
+        <div class="kbd-row"><span>Shortcuts</span><kbd>?</kbd></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>
